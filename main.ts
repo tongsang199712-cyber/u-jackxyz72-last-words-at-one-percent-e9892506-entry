@@ -8,14 +8,16 @@ import * as path from "node:path";
 const LINE =
   "I gave you 4% for the taxi, 2% for the map, and 1% for this goodbye. Spend it well.";
 
+const MAX_LEN = 200;
+
 const OUT_DIR = "/output";
 const OUT_FILE = path.join(OUT_DIR, "entry.txt");
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(OUT_FILE, LINE, { encoding: "utf8" });
 
-if (LINE.length < 1 || LINE.length > 200) {
-  throw new Error(`LINE must be 1-200 characters, got ${LINE.length}`);
+if (LINE.length < 1 || LINE.length > MAX_LEN) {
+  throw new Error(`LINE must be 1-${MAX_LEN} characters, got ${LINE.length}`);
 }
 if (LINE.includes("\n") || LINE.includes("\r")) {
   throw new Error("LINE must be a single line");
